@@ -1,0 +1,56 @@
+{
+  "$description": "Figma: Primitives / Spacing & Radius and Primitives / Sizing & Layout. Values in px.",
+  "spacing": {
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "2": { "$value": "2px", "$description": "Hairline spacing." },
+    "4": { "$value": "4px" },
+    "6": { "$value": "6px", "$description": "Half-step." },
+    "8": { "$value": "8px" },
+    "10": { "$value": "10px", "$description": "Off the 4px grid. Kept for compatibility; prefer 8 or 12 in new work." },
+    "12": { "$value": "12px" },
+    "14": { "$value": "14px", "$description": "Off the 4px grid. Kept for compatibility; prefer 12 or 16 in new work." },
+    "16": { "$value": "16px" },
+    "20": { "$value": "20px" },
+    "24": { "$value": "24px" },
+    "32": { "$value": "32px" },
+    "36": { "$value": "36px" },
+    "40": { "$value": "40px" },
+    "48": { "$value": "48px" },
+    "64": { "$value": "64px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px" },
+    "sm": { "$value": "4px" },
+    "md": { "$value": "6px" },
+    "lg": { "$value": "8px" },
+    "xl": { "$value": "12px" },
+    "full": { "$value": "999px", "$description": "Pill / circle." }
+  },
+  "size": {
+    "icon": {
+      "$type": "dimension",
+      "12": { "$value": "12px" },
+      "14": { "$value": "14px" },
+      "16": { "$value": "16px", "$description": "Most-used icon box in components." },
+      "18": { "$value": "18px", "$description": "Most-used icon box in components." },
+      "20": { "$value": "20px" },
+      "24": { "$value": "24px" },
+      "40": { "$value": "40px" }
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "1": { "$value": "1px", "$description": "Default stroke." },
+    "2": { "$value": "2px", "$description": "Focus rings and emphasis." },
+    "4": { "$value": "4px" }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "sm": { "$value": "640px" },
+    "md": { "$value": "768px" },
+    "lg": { "$value": "1024px" },
+    "xl": { "$value": "1280px" }
+  }
+}

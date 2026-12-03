@@ -1,0 +1,36 @@
+{
+  "name": "@digihub/dg-design-system",
+  "version": "2.0.0",
+  "description": "DG Design System V-2.0 — design tokens (colour, typography, spacing, shadows, motion) for the DG and HBC brands in light, dark and high-contrast themes, as CSS, SCSS, JS/TS, JSON and Tailwind.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Digihub-design/DG-Design-System-V-2.0.git" },
+  "homepage": "https://github.com/Digihub-design/DG-Design-System-V-2.0#readme",
+  "type": "module",
+  "main": "./dist/js/index.cjs",
+  "module": "./dist/js/index.mjs",
+  "types": "./dist/js/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/js/index.d.ts",
+      "import": "./dist/js/index.mjs",
+      "require": "./dist/js/index.cjs"
+    },
+    "./css": "./dist/css/dg-design-system.css",
+    "./css/*": "./dist/css/*",
+    "./scss": "./dist/scss/_tokens.scss",
+    "./tailwind": "./dist/tailwind/preset.cjs",
+    "./tailwind/theme.css": "./dist/tailwind/theme.css",
+    "./json/*": "./dist/json/*",
+    "./tokens/*": "./tokens/*",
+    "./components.json": "./components/components.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "tokens", "components", "docs"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && git diff --exit-code -- dist docs preview"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["design-system", "design-tokens", "dtcg", "css-variables", "tailwind", "figma", "dg", "hbc"]
+}

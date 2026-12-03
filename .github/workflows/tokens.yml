@@ -1,0 +1,23 @@
+name: Tokens
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build tokens
+        run: node scripts/build.mjs
+      - name: Check generated files are committed
+        run: |
+          if ! git diff --exit-code -- dist docs preview; then
+            echo "::error::Generated files are out of date. Run 'npm run build' and commit the result."
+            exit 1
+          fi

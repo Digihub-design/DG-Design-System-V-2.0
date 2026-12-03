@@ -1,0 +1,5 @@
+* text=auto eol=lf
+dist/** linguist-generated=true
+docs/tokens.md linguist-generated=true
+docs/components.md linguist-generated=true
+preview/index.html linguist-generated=true

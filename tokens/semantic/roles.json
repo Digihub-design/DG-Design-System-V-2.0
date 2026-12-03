@@ -1,0 +1,27 @@
+{
+  "$description": "Figma: Semantic / Brand. Brand roles that the colour themes build on. Same in every theme; changes with the brand.",
+  "primary": {
+    "$type": "color",
+    "default": { "$value": "{brand.primary.700}", "$description": "Brand primary action colour. White text = 4.97:1 (DG)." },
+    "hover": { "$value": "{brand.primary.800}" },
+    "pressed": { "$value": "{brand.primary.900}" },
+    "subtle": { "$value": "{brand.primary.50}", "$description": "Brand tint background." }
+  },
+  "secondary": {
+    "$type": "color",
+    "default": { "$value": "{brand.secondary.500}" },
+    "hover": { "$value": "{brand.secondary.600}" },
+    "pressed": { "$value": "{brand.secondary.700}" },
+    "subtle": { "$value": "{brand.secondary.50}" }
+  },
+  "accent": {
+    "$type": "color",
+    "default": { "$value": "{brand.accent.default}", "$description": "PLACEHOLDER, not defined per brand yet. Do not use." }
+  },
+  "status": {
+    "$type": "color",
+    "error": { "default": { "$value": "{color.red.500}" } },
+    "warning": { "default": { "$value": "{color.amber.500}" } },
+    "success": { "default": { "$value": "{brand.positive.500}", "$description": "Success indicator (legend dots). Follows the brand success ramp." } }
+  }
+}

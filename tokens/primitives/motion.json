@@ -1,0 +1,36 @@
+{
+  "$description": "Figma: Primitives / Motion & Layers and Primitives / Opacity.",
+  "duration": {
+    "$type": "duration",
+    "100": { "$value": "100ms" },
+    "150": { "$value": "150ms" },
+    "200": { "$value": "200ms" },
+    "300": { "$value": "300ms" },
+    "500": { "$value": "500ms" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "linear": { "$value": [0, 0, 1, 1] },
+    "standard": { "$value": [0.4, 0, 0.2, 1] },
+    "in": { "$value": [0.4, 0, 1, 1] },
+    "out": { "$value": [0, 0, 0.2, 1] }
+  },
+  "z-index": {
+    "$type": "number",
+    "base": { "$value": 0 },
+    "dropdown": { "$value": 1000 },
+    "sticky": { "$value": 1100 },
+    "overlay": { "$value": 1200 },
+    "modal": { "$value": 1300 },
+    "popover": { "$value": 1400 },
+    "toast": { "$value": 1500 },
+    "tooltip": { "$value": 1600 }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": { "$value": 0.4, "$description": "Disabled content and controls." },
+    "scrim": { "$value": 0.5, "$description": "Modal backdrop." },
+    "hover-overlay": { "$value": 0.08, "$description": "State layer on hover." },
+    "pressed-overlay": { "$value": 0.12, "$description": "State layer on press." }
+  }
+}

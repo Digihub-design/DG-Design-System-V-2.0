@@ -1,0 +1,157 @@
+{
+  "$description": "Figma: effect styles Shadow/* and Focus/*. Focus rings use theme-aware colour tokens instead of the fixed hex in Figma, so they follow brand and theme.",
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px",
+          "color": "#0000000d"
+        }
+      ]
+    },
+    "default": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "1px",
+          "spread": "0px",
+          "color": "#0000000f"
+        },
+        {
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px",
+          "color": "#0000001a"
+        }
+      ]
+    },
+    "md": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "2px",
+          "spread": "0px",
+          "color": "#0000000f"
+        },
+        {
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "3px",
+          "spread": "0px",
+          "color": "#00000012"
+        }
+      ]
+    },
+    "lg": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "3px",
+          "spread": "0px",
+          "color": "#0000001a"
+        },
+        {
+          "offsetX": "0px",
+          "offsetY": "10px",
+          "blur": "8px",
+          "spread": "0px",
+          "color": "#0000000a"
+        }
+      ]
+    },
+    "xl": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "5px",
+          "spread": "0px",
+          "color": "#00000014"
+        },
+        {
+          "offsetX": "0px",
+          "offsetY": "20px",
+          "blur": "13px",
+          "spread": "0px",
+          "color": "#00000008"
+        }
+      ]
+    },
+    "2xl": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "25px",
+          "blur": "25px",
+          "spread": "0px",
+          "color": "#00000026"
+        }
+      ]
+    },
+    "inner": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "4px",
+          "spread": "0px",
+          "color": "#0000000d",
+          "inset": true
+        }
+      ]
+    },
+    "focus": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "4px",
+          "color": "{focus.ring.glow}"
+        }
+      ],
+      "$description": "Figma Focus/ring."
+    },
+    "focus-error": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "4px",
+          "color": "{focus.ring.glow-error}"
+        }
+      ]
+    },
+    "focus-neutral": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "4px",
+          "color": "{focus.ring.glow-neutral}"
+        }
+      ]
+    },
+    "focus-success": {
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "4px",
+          "color": "{focus.ring.glow-success}"
+        }
+      ]
+    }
+  }
+}

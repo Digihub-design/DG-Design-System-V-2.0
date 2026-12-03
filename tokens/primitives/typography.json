@@ -1,0 +1,52 @@
+{
+  "$description": "Figma: Primitives / Font Family and Primitives / Typography.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "default": { "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"] },
+      "mono": { "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"], "$description": "Used by the Code/sm text style." }
+    },
+    "size": {
+      "$type": "dimension",
+      "12": { "$value": "12px" },
+      "13": { "$value": "13px" },
+      "14": { "$value": "14px" },
+      "16": { "$value": "16px" },
+      "18": { "$value": "18px" },
+      "20": { "$value": "20px" },
+      "24": { "$value": "24px" },
+      "30": { "$value": "30px" },
+      "36": { "$value": "36px" },
+      "48": { "$value": "48px" }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "14": { "$value": "14px" },
+      "16": { "$value": "16px" },
+      "17": { "$value": "17px" },
+      "18": { "$value": "18px" },
+      "20": { "$value": "20px" },
+      "21": { "$value": "21px" },
+      "24": { "$value": "24px" },
+      "26": { "$value": "26px" },
+      "27": { "$value": "27px" },
+      "28": { "$value": "28px" },
+      "31": { "$value": "31px" },
+      "38": { "$value": "38px" },
+      "43": { "$value": "43px" },
+      "57": { "$value": "57px" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "none": { "$value": "0px" },
+      "tight": { "$value": "-0.25px" }
+    }
+  }
+}

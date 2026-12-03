@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- __BANNER__ -->
+<html lang="en" data-brand="dg" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DG Design System v__VERSION__ — token preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" />
+  <link rel="stylesheet" href="../dist/css/dg-design-system.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--dg-font-family-default); color: var(--dg-text-primary); background: var(--dg-background-default); }
+    header { position: sticky; top: 0; z-index: var(--dg-z-index-sticky); display: flex; flex-wrap: wrap; gap: var(--dg-spacing-16); align-items: center; justify-content: space-between;
+      padding: var(--dg-spacing-16) var(--dg-spacing-24); background: var(--dg-background-raised); border-bottom: 1px solid var(--dg-border-default); }
+    header h1 { margin: 0; color: var(--dg-text-heading); }
+    .controls { display: flex; gap: var(--dg-spacing-12); flex-wrap: wrap; }
+    label { display: grid; gap: var(--dg-spacing-4); }
+    select { font: inherit; padding: var(--dg-spacing-8) var(--dg-spacing-12); border-radius: var(--dg-radius-md); border: 1px solid var(--dg-border-input);
+      background: var(--dg-background-default); color: var(--dg-text-primary); }
+    select:focus-visible { outline: 2px solid var(--dg-focus-ring-default); outline-offset: 2px; }
+    main { padding: var(--dg-spacing-24); max-width: 1280px; margin: 0 auto; }
+    nav { display: flex; gap: var(--dg-spacing-16); flex-wrap: wrap; margin-bottom: var(--dg-spacing-24); }
+    nav a, a { color: var(--dg-text-link); }
+    section { margin-bottom: var(--dg-spacing-48); }
+    h2 { color: var(--dg-text-heading); border-bottom: 1px solid var(--dg-border-subtle); padding-bottom: var(--dg-spacing-8); }
+    h3 { color: var(--dg-text-secondary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--dg-spacing-12); }
+    .swatch { display: flex; gap: var(--dg-spacing-12); align-items: center; padding: var(--dg-spacing-8); border: 1px solid var(--dg-border-subtle); border-radius: var(--dg-radius-lg);
+      background: var(--dg-background-raised); cursor: copy; text-align: left; font: inherit; color: inherit; }
+    .swatch:focus-visible { outline: 2px solid var(--dg-focus-ring-default); outline-offset: 2px; }
+    .chip { flex: none; width: 40px; height: 40px; border-radius: var(--dg-radius-md); border: 1px solid var(--dg-border-default); }
+    .meta { min-width: 0; }
+    .meta code { display: block; font-family: var(--dg-font-family-mono); font-size: 12px; overflow-wrap: anywhere; }
+    .meta small { color: var(--dg-text-tertiary); font-family: var(--dg-font-family-mono); }
+    .type-row { display: grid; grid-template-columns: 200px 1fr; gap: var(--dg-spacing-16); padding: var(--dg-spacing-12) 0; border-bottom: 1px solid var(--dg-border-subtle); align-items: baseline; }
+    .type-row code { font-family: var(--dg-font-family-mono); font-size: 12px; color: var(--dg-text-secondary); }
+    .bar { height: 16px; background: var(--dg-background-brand-default); border-radius: 2px; }
+    .box { width: 96px; height: 64px; background: var(--dg-background-raised); border: 1px solid var(--dg-border-default); display: grid; place-items: center; font-size: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--dg-spacing-24); align-items: center; }
+    .toast { position: fixed; bottom: var(--dg-spacing-24); left: 50%; transform: translateX(-50%); background: var(--dg-background-inverse); color: var(--dg-text-inverse-default);
+      padding: var(--dg-spacing-8) var(--dg-spacing-16); border-radius: var(--dg-radius-lg); opacity: 0; transition: opacity var(--dg-duration-200) var(--dg-easing-standard); }
+    .toast.show { opacity: 1; }
+    @media (max-width: 640px) { .type-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="dg-text-heading-md">DG Design System <span class="dg-text-body-sm">v__VERSION__</span></h1>
+    <div class="controls">
+      <label class="dg-text-label-form">Brand
+        <select id="brand"><option value="dg">DG (DigiHub)</option><option value="hbc">HBC</option></select>
+      </label>
+      <label class="dg-text-label-form">Theme
+        <select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="hc-light">High contrast light</option><option value="hc-dark">High contrast dark</option></select>
+      </label>
+    </div>
+  </header>
+  <main>
+    <p class="dg-text-body-md">Every value on this page is read live from <code>dist/css/dg-design-system.css</code>. Switch brand and theme above. Click a swatch to copy its CSS variable.</p>
+    <nav class="dg-text-label-md"><a href="#semantic">Semantic colours</a><a href="#brand-palette">Brand palette</a><a href="#typography">Typography</a><a href="#spacing">Spacing &amp; radius</a><a href="#shadows">Shadows</a><a href="#primitives">Primitive colours</a></nav>
+    <section id="semantic"><h2 class="dg-text-heading-lg">Semantic colours</h2><div id="semantic-list"></div></section>
+    <section id="brand-palette"><h2 class="dg-text-heading-lg">Brand roles &amp; palette</h2><div id="brand-list"></div></section>
+    <section id="typography"><h2 class="dg-text-heading-lg">Typography</h2><div id="type-list"></div></section>
+    <section id="spacing"><h2 class="dg-text-heading-lg">Spacing &amp; radius</h2><div id="spacing-list"></div><h3>Radius</h3><div class="row" id="radius-list"></div></section>
+    <section id="shadows"><h2 class="dg-text-heading-lg">Shadows</h2><div class="row" id="shadow-list"></div></section>
+    <section id="primitives"><h2 class="dg-text-heading-lg">Primitive colours</h2><div id="primitive-list"></div></section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const DATA = /*__DATA__*/null;
+    const root = document.documentElement;
+    const cssName = p => '--dg-' + p.replaceAll('.', '-');
+    const el = (tag, attrs = {}, kids = []) => { const n = document.createElement(tag); Object.assign(n, attrs); kids.forEach(k => n.append(k)); return n; };
+    const groupBy = (paths, depth) => paths.reduce((m, p) => { const k = p.split('.').slice(0, depth).join('.'); (m[k] ||= []).push(p); return m; }, {});
+
+    function swatches(container, groups) {
+      container.replaceChildren();
+      for (const [title, paths] of Object.entries(groups)) {
+        container.append(el('h3', { className: 'dg-text-title-md', textContent: title }));
+        const grid = el('div', { className: 'grid' });
+        for (const p of paths) {
+          const chip = el('span', { className: 'chip' }); chip.style.background = `var(${cssName(p)})`;
+          const val = el('small', { className: 'val' }); val.dataset.var = cssName(p);
+          const b = el('button', { className: 'swatch', type: 'button', title: 'Copy var(' + cssName(p) + ')' }, [chip, el('span', { className: 'meta' }, [el('code', { textContent: p }), val])]);
+          b.addEventListener('click', () => copy(`var(${cssName(p)})`));
+          grid.append(b);
+        }
+        container.append(grid);
+      }
+    }
+    function refreshValues() {
+      const cs = getComputedStyle(root);
+      document.querySelectorAll('.val').forEach(v => {
+        const raw = cs.getPropertyValue(v.dataset.var).trim();
+        const probe = document.createElement('span'); probe.style.color = raw; document.body.append(probe);
+        v.textContent = toHex(getComputedStyle(probe).color); probe.remove();
+      });
+    }
+    function toHex(rgb) {
+      const m = rgb.match(/[\d.]+/g); if (!m) return rgb;
+      const [r, g, b, a] = m.map(Number);
+      const h = [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+      return '#' + h + (a !== undefined && a < 1 ? Math.round(a * 255).toString(16).padStart(2, '0') : '');
+    }
+    let timer; function copy(text) { navigator.clipboard?.writeText(text); const t = document.getElementById('toast'); t.textContent = 'Copied ' + text; t.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('show'), 1500); }
+
+    swatches(document.getElementById('semantic-list'), Object.fromEntries(Object.entries(DATA.semantic).map(([g, ps]) => [g, ps])));
+    swatches(document.getElementById('brand-list'), { 'roles (Semantic / Brand)': DATA.roles, ...groupBy(DATA.brand, 2) });
+    swatches(document.getElementById('primitive-list'), groupBy(DATA.primitives.map(p => p), 2));
+
+    const typeList = document.getElementById('type-list');
+    for (const name of DATA.typography) {
+      typeList.append(el('div', { className: 'type-row' }, [el('code', { textContent: '.dg-text-' + name }), el('div', { className: 'dg-text-' + name, textContent: /data|code/.test(name) ? 'NABIL 1,234.56 +2.45%' : 'The quick brown fox — शेयर बजार' })]));
+    }
+    const sp = document.getElementById('spacing-list');
+    for (const p of DATA.spacing) { const bar = el('div', { className: 'bar' }); bar.style.width = `var(${cssName(p)})`; sp.append(el('div', { className: 'type-row' }, [el('code', { textContent: cssName(p) }), bar])); }
+    const rl = document.getElementById('radius-list');
+    for (const p of DATA.radius) { const b = el('div', { className: 'box', textContent: p.split('.')[1] }); b.style.borderRadius = `var(${cssName(p)})`; rl.append(b); }
+    const sl = document.getElementById('shadow-list');
+    for (const p of DATA.shadows) { const b = el('div', { className: 'box', textContent: p }); b.style.boxShadow = `var(${cssName(p)})`; sl.append(b); }
+
+    const brandSel = document.getElementById('brand'), themeSel = document.getElementById('theme');
+    const params = new URLSearchParams(location.search);
+    brandSel.value = params.get('brand') || 'dg'; themeSel.value = params.get('theme') || 'light';
+    function apply() { root.dataset.brand = brandSel.value; root.dataset.theme = themeSel.value; history.replaceState(null, '', `?brand=${brandSel.value}&theme=${themeSel.value}`); refreshValues(); }
+    brandSel.onchange = themeSel.onchange = apply; apply();
+  </script>
+</body>
+</html>

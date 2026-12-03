@@ -1,0 +1,54 @@
+{
+  "$description": "Figma: text styles. Letter spacing in Figma % is converted to em (0.25% = 0.0025em). Styles marked tabularNums use tabular figures (font-variant-numeric: tabular-nums).",
+  "typography": {
+    "$type": "typography",
+    "display": {
+      "xl": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 700, "fontSize": "48px", "lineHeight": "57px", "letterSpacing": "0.0025em" }, "$description": "Landing pages." },
+      "lg": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 700, "fontSize": "36px", "lineHeight": "43px", "letterSpacing": "0.0025em" }, "$description": "Splash." }
+    },
+    "heading": {
+      "xl": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "30px", "lineHeight": "38px", "letterSpacing": "0em" }, "$description": "Page titles." },
+      "lg": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "24px", "lineHeight": "31px", "letterSpacing": "0em" }, "$description": "Section titles." },
+      "md": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "20px", "lineHeight": "26px", "letterSpacing": "0em" }, "$description": "Section titles." },
+      "sm": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "18px", "lineHeight": "24px", "letterSpacing": "0em" }, "$description": "Subtitles." }
+    },
+    "title": {
+      "md": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "16px", "lineHeight": "24px", "letterSpacing": "0em" }, "$description": "Section heading inside a page (e.g. 'Market Movers')." },
+      "sm": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "14px", "lineHeight": "20px", "letterSpacing": "0em" }, "$description": "Card / panel heading." }
+    },
+    "body": {
+      "lg": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 400, "fontSize": "18px", "lineHeight": "27px", "letterSpacing": "0em" } },
+      "md": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 400, "fontSize": "16px", "lineHeight": "24px", "letterSpacing": "0em" } },
+      "sm": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 400, "fontSize": "14px", "lineHeight": "21px", "letterSpacing": "0em" } },
+      "sm-strong": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "14px", "lineHeight": "21px", "letterSpacing": "0em" }, "$description": "Emphasis inside body copy; numbers in tables." },
+      "xs": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 400, "fontSize": "12px", "lineHeight": "18px", "letterSpacing": "0em" } }
+    },
+    "label": {
+      "lg": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "16px", "lineHeight": "24px", "letterSpacing": "0em" }, "$description": "Large form labels, card titles in dense UI." },
+      "md": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "14px", "lineHeight": "21px", "letterSpacing": "0em" }, "$description": "Form labels, table headers, tab labels." },
+      "sm": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "12px", "lineHeight": "14px", "letterSpacing": "0em" }, "$description": "Input labels, small UI elements." },
+      "form": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 500, "fontSize": "13px", "lineHeight": "18px", "letterSpacing": "0em" }, "$description": "Form field label above inputs." },
+      "overline": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "12px", "lineHeight": "14px", "letterSpacing": "0.5px", "textTransform": "uppercase" }, "$description": "Section eyebrows, table group headers." }
+    },
+    "button": {
+      "label": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "14px", "lineHeight": "17px", "letterSpacing": "0em" }, "$description": "Buttons." }
+    },
+    "caption": {
+      "default": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 400, "fontSize": "12px", "lineHeight": "16px", "letterSpacing": "0em" }, "$description": "Helper text, metadata, timestamps. Figma: Caption." },
+      "strong": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 500, "fontSize": "12px", "lineHeight": "16px", "letterSpacing": "0em" }, "$description": "KPI labels, metadata keys." }
+    },
+    "table": {
+      "header": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 500, "fontSize": "12px", "lineHeight": "16px", "letterSpacing": "0.002em" }, "$description": "Table column header. Sentence case, text.secondary." },
+      "body": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 400, "fontSize": "13px", "lineHeight": "20px", "letterSpacing": "0em" }, "$description": "Table cell text." },
+      "body-strong": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 500, "fontSize": "13px", "lineHeight": "20px", "letterSpacing": "0em" }, "$description": "Primary column in a row (symbol, name, ID)." }
+    },
+    "data": {
+      "sm": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 400, "fontSize": "13px", "lineHeight": "20px", "letterSpacing": "0em", "tabularNums": true }, "$description": "Numbers in tables and lists." },
+      "sm-strong": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 500, "fontSize": "13px", "lineHeight": "20px", "letterSpacing": "0em", "tabularNums": true }, "$description": "Emphasised numbers in tables (amounts, P&L)." },
+      "lg": { "$value": { "fontFamily": "{font.family.default}", "fontWeight": 600, "fontSize": "20px", "lineHeight": "28px", "letterSpacing": "-0.002em", "tabularNums": true }, "$description": "KPI / summary values." }
+    },
+    "code": {
+      "sm": { "$value": { "fontFamily": "{font.family.mono}", "fontWeight": 400, "fontSize": "13px", "lineHeight": "20px", "letterSpacing": "0em", "tabularNums": true }, "$description": "Numeric tickers, IDs, code." }
+    }
+  }
+}

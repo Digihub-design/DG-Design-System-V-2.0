@@ -1,0 +1,287 @@
+{
+  "$description": "Figma: Brand / Palette, mode \"DG\".",
+  "brand": {
+    "primary": {
+      "25": {
+        "$type": "color",
+        "$value": "{color.blue.25}"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "{color.blue.50}"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.blue.100}"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.blue.200}"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.blue.300}"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.blue.400}"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.blue.500}"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.blue.600}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.blue.700}"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.blue.800}"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.blue.900}"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.blue.950}"
+      }
+    },
+    "secondary": {
+      "25": {
+        "$type": "color",
+        "$value": "{color.navy.25}"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "{color.navy.50}"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.navy.100}"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.navy.200}"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.navy.300}"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.navy.400}"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.navy.500}"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.navy.600}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.navy.700}"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.navy.800}"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.navy.900}"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.navy.950}"
+      }
+    },
+    "accent": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.emerald.50}"
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.navy.700}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{color.base.white}"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "{color.base.white}"
+    },
+    "positive": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.emerald.50}"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.emerald.100}"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.emerald.200}"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.emerald.300}"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.emerald.400}"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.emerald.500}"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.emerald.600}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.emerald.700}"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.emerald.800}"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.emerald.900}"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.emerald.950}"
+      }
+    },
+    "success": {
+      "50": {
+        "$type": "color",
+        "$value": "{brand.positive.50}"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{brand.positive.100}"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{brand.positive.200}"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{brand.positive.400}"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{brand.positive.500}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{brand.positive.600}"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{brand.positive.950}"
+      }
+    },
+    "info": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.blue.50}"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.blue.100}"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.blue.200}"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.blue.300}"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.blue.400}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.blue.700}"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.blue.800}"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.blue.900}"
+      }
+    },
+    "visited": {
+      "200": {
+        "$type": "color",
+        "$value": "{color.navy.200}"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.navy.300}"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.navy.600}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.navy.700}"
+      }
+    },
+    "chart": {
+      "1-light": {
+        "$type": "color",
+        "$value": "{color.blue.600}"
+      },
+      "1-dark": {
+        "$type": "color",
+        "$value": "{color.blue.400}"
+      },
+      "5-light": {
+        "$type": "color",
+        "$value": "{color.green.400}"
+      },
+      "5-dark": {
+        "$type": "color",
+        "$value": "{color.green.300}"
+      }
+    },
+    "meta": {
+      "name": {
+        "$type": "string",
+        "$value": "DG"
+      },
+      "mark": {
+        "$type": "string",
+        "$value": "DG"
+      },
+      "product-name": {
+        "$type": "string",
+        "$value": "DigiHub"
+      },
+      "show-product-name": {
+        "$type": "boolean",
+        "$value": true
+      }
+    }
+  }
+}
