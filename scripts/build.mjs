@@ -328,6 +328,45 @@ write('dist/json/tokens.resolved.json', JSON.stringify({ $comment: BANNER, ...js
   write('docs/components.md', md);
 }
 
+// ---------------------------------------------------------------- Icons
+// Source: icons/svg/<set>/<name>.svg (24×24). Single-colour icons use currentColor.
+const ICON_SETS = { system: 'System icons', emoji: 'Emoji', kyc: 'KYC', 'trade-report': 'Trade report' };
+const icons = [];
+{
+  const dir = path.join(ROOT, 'icons/svg');
+  for (const set of fs.readdirSync(dir).sort()) {
+    if (!ICON_SETS[set]) throw new Error(`Unknown icon set folder icons/svg/${set} — add it to ICON_SETS in scripts/build.mjs`);
+    for (const f of fs.readdirSync(path.join(dir, set)).filter(f => f.endsWith('.svg')).sort()) {
+      const name = f.slice(0, -4);
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`Icon file name must be kebab-case: icons/svg/${set}/${f}`);
+      const svg = fs.readFileSync(path.join(dir, set, f), 'utf8').trim();
+      if (!/viewBox="0 0 24 24"/.test(svg)) throw new Error(`Icon must have viewBox="0 0 24 24": icons/svg/${set}/${f}`);
+      if (icons.some(i => i.name === name)) throw new Error(`Duplicate icon name "${name}" (icons/svg/${set}/${f})`);
+      icons.push({ name, set, multicolor: !svg.includes('currentColor'), svg });
+    }
+  }
+  const inner = svg => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  write('dist/icons/sprite.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">\n<!-- ${BANNER} -->\n` +
+    icons.map(i => `<symbol id="${PREFIX}-icon-${i.name}" viewBox="0 0 24 24" fill="none">${inner(i.svg)}</symbol>`).join('\n') + '\n</svg>\n');
+  write('dist/icons/icons.json', JSON.stringify({ $comment: BANNER, icons }, null, 2) + '\n');
+  const map = JSON.stringify(Object.fromEntries(icons.map(i => [i.name, i.svg])), null, 2);
+  const meta = JSON.stringify(icons.map(({ svg, ...m }) => m), null, 2);
+  write('dist/icons/index.mjs', `// ${BANNER}\n/** SVG markup by icon name. Single-colour icons use currentColor. */\nexport const icons = ${map};\n\nexport const iconList = ${meta};\n`);
+  write('dist/icons/index.cjs', `// ${BANNER}\n'use strict';\nconst icons = ${map};\nconst iconList = ${meta};\nmodule.exports = { icons, iconList };\n`);
+  write('dist/icons/index.d.ts', `// ${BANNER}\nexport type IconName =\n${icons.map(i => `  | '${i.name}'`).join('\n')};\nexport type IconSet = ${Object.keys(ICON_SETS).map(s => `'${s}'`).join(' | ')};\nexport declare const icons: Record<IconName, string>;\nexport declare const iconList: ReadonlyArray<{ name: IconName; set: IconSet; multicolor: boolean }>;\n`);
+
+  let md = `<!-- ${BANNER} -->\n# Icons\n\n${icons.length} icons from the Figma page *Iconography & Assets*, 24×24. ` +
+    `Single-colour icons use \`currentColor\`, so they take the text colour of their parent (\`color: var(--dg-icon-secondary)\`). ` +
+    `Multicolour icons keep their own colours. See [getting started](getting-started.md#icons) for how to use them.\n\n`;
+  for (const [set, title] of Object.entries(ICON_SETS)) {
+    const list = icons.filter(i => i.set === set);
+    md += `## ${title} (${list.length})\n\n| | Name | | Name | | Name |\n|---|---|---|---|---|---|\n`;
+    for (let i = 0; i < list.length; i += 3) md += '| ' + list.slice(i, i + 3).map(x => `<img src="../icons/svg/${set}/${x.name}.svg" width="24" height="24" alt=""> | \`${x.name}\`${x.multicolor ? ' (multicolour)' : ''}`).join(' | ') + ' |\n';
+    md += '\n';
+  }
+  write('docs/icons.md', md);
+}
+
 // ---------------------------------------------------------------- Preview page
 {
   const semanticGroups = [...new Set(themes.light.map(t => t.path.split('.')[0]))];
@@ -340,6 +379,7 @@ write('dist/json/tokens.resolved.json', JSON.stringify({ $comment: BANNER, ...js
     spacing: primitives.filter(t => t.path.startsWith('spacing.')).map(t => t.path),
     radius: primitives.filter(t => t.path.startsWith('radius.')).map(t => t.path),
     shadows: shadows.map(t => t.path),
+    icons: icons.map(({ name, set, svg }) => ({ name, set, svg: svg.replace(/^<svg[^>]*>/, '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">') })),
   };
   const html = fs.readFileSync(path.join(ROOT, 'scripts/preview.template.html'), 'utf8')
     .replace('/*__DATA__*/null', JSON.stringify(data)).replaceAll('__BANNER__', BANNER).replaceAll('__VERSION__', pkg.version);

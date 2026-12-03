@@ -5,9 +5,9 @@
 The package is installed straight from GitHub (no npm registry needed). Pin a tag so builds are reproducible:
 
 ```bash
-npm install github:Digihub-design/DG-Design-System-V-2.0#v2.0.0
-# or: pnpm add github:Digihub-design/DG-Design-System-V-2.0#v2.0.0
-# or: yarn add @digihub/dg-design-system@github:Digihub-design/DG-Design-System-V-2.0#v2.0.0
+npm install github:Digihub-design/DG-Design-System-V-2.0#v2.1.0
+# or: pnpm add github:Digihub-design/DG-Design-System-V-2.0#v2.1.0
+# or: yarn add @digihub/dg-design-system@github:Digihub-design/DG-Design-System-V-2.0#v2.1.0
 ```
 
 The package name is `@digihub/dg-design-system`. Not using npm? Copy the files you need from `dist/`.
@@ -171,6 +171,61 @@ export function Holding() {
 `nativeTypography` uses unitless numbers, `fontWeight` as a string and `fontVariant: ['tabular-nums']` where needed.
 Font family names assume the fonts are registered as `Inter` / `JetBrains Mono`; with `expo-font` and per-weight files
 map `fontWeight` to the matching family (e.g. `Inter_600SemiBold`).
+
+## Icons
+
+208 icons, 24×24, browsable in [icons.md](icons.md) and the preview page. Single-colour icons are drawn with
+`currentColor`, so set `color` on the icon (or its parent) to a semantic icon token. Three trade-report icons are
+multicolour and keep their own colours.
+
+| You want | Use |
+|---|---|
+| One SVG file per icon (React with SVGR, Vite, Angular, plain `<img>`) | `icons/svg/<set>/<name>.svg` |
+| A sprite, one HTTP request | `dist/icons/sprite.svg` → `<use href="sprite.svg#dg-icon-<name>">` |
+| SVG strings in JS (Vue `v-html`, Svelte `{@html}`, web components) | `import { icons } from '@digihub/dg-design-system/icons'` |
+| React Native | `icons/svg/*` with `react-native-svg-transformer`, or `SvgXml` from `react-native-svg` with `icons[name]` |
+
+Sets: `system` (176), `emoji` (25), `kyc` (4), `trade-report` (3). Names are kebab-case and unique across sets.
+
+**Sprite (any framework):**
+
+```html
+<!-- inline the sprite once per page (or reference it from your public folder) -->
+<svg class="icon" width="20" height="20" aria-hidden="true"><use href="/sprite.svg#dg-icon-search"/></svg>
+```
+
+```css
+.icon { color: var(--dg-icon-secondary); flex: none; }
+button:hover .icon { color: var(--dg-icon-primary); }
+```
+
+**React (Vite + `vite-plugin-svgr`, or Next.js with `@svgr/webpack`):**
+
+```tsx
+import SearchIcon from '@digihub/dg-design-system/icons/svg/system/search.svg?react';
+
+<button aria-label="Search"><SearchIcon width={20} height={20} aria-hidden /></button>
+```
+
+**Typed icon component from the strings:**
+
+```tsx
+import { icons, type IconName } from '@digihub/dg-design-system/icons';
+
+export function Icon({ name, size = 24, label }: { name: IconName; size?: number; label?: string }) {
+  return (
+    <span role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}
+      style={{ display: 'inline-flex', width: size, height: size }}
+      dangerouslySetInnerHTML={{ __html: icons[name].replace('width="24" height="24"', 'width="100%" height="100%"') }} />
+  );
+}
+```
+
+`IconName` is a union of every icon name, so typos fail type-checking. The strings come from this repo, not user
+input, so injecting them is safe.
+
+**Accessibility:** decorative icons get `aria-hidden="true"`; an icon-only button needs an `aria-label` (and a Tooltip,
+per the Icon Button spec). Don't rely on an icon alone to show status.
 
 ## JSON
 

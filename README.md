@@ -1,6 +1,6 @@
 # DG Design System V-2.0
 
-Design tokens and component specs for **DigiHub (DG)** and **HBC** products, exported from the
+Design tokens, icons and component specs for **DigiHub (DG)** and **HBC** products, exported from the
 [DG Design System V-2.0 Figma file](https://www.figma.com/design/pqDLH2c3ausHt17wdVWjWd/DG-Design-System-V-2.0).
 
 One source of truth, ready for every stack:
@@ -13,14 +13,15 @@ One source of truth, ready for every stack:
 | Sass | `dist/scss/_tokens.scss` | [Sass](docs/getting-started.md#sass) |
 | JS / TypeScript / CSS-in-JS | `dist/js` (ESM + CJS + types) | [JavaScript](docs/getting-started.md#javascript--typescript) |
 | React Native / Expo | `nativeTypography`, `getTheme()` | [React Native](docs/getting-started.md#react-native--expo) |
+| Icons (SVG files, sprite, JS strings) | `icons/svg/`, `dist/icons/` | [Icons](docs/getting-started.md#icons) · [catalogue](docs/icons.md) |
 | Anything else (Android, iOS, Style Dictionary) | `dist/json/*.json`, `tokens/*.json` (W3C DTCG) | [JSON](docs/getting-started.md#json) |
 
-**Live token preview:** open [`preview/index.html`](preview/index.html) (switch brand and theme, click a swatch to copy its variable).
+**Live token preview:** open [`preview/index.html`](preview/index.html) (switch brand and theme, click a swatch to copy its variable, search icons).
 
 ## Quick start
 
 ```bash
-npm install github:Digihub-design/DG-Design-System-V-2.0#v2.0.0
+npm install github:Digihub-design/DG-Design-System-V-2.0#v2.1.0
 ```
 
 ```css
@@ -58,9 +59,11 @@ Load the fonts the system uses: **Inter** (400, 500, 600, 700) and **JetBrains M
 | Text styles | 28 | `tokens/styles/typography.json` |
 | Shadows | 7 elevation + 4 focus rings | `tokens/styles/shadow.json` |
 | Spacing, radius, sizing, breakpoints, motion, z-index, opacity | 70+ | `tokens/primitives/` |
+| Icons | 208 SVGs, 24×24 — system (176), emoji (25), KYC (4), trade report (3) | `icons/svg/`, [docs/icons.md](docs/icons.md) |
 | Component specs | 107 components with variants and accessibility rules | [docs/components.md](docs/components.md), `components/components.json` |
 
 - **[Token reference](docs/tokens.md)** — every token, CSS variable and value in every brand and theme.
+- **[Icons](docs/icons.md)** — every icon with its name; single-colour icons follow `currentColor`.
 - **[Components](docs/components.md)** — every Figma component, its variants (→ props) and usage/accessibility rules.
 - **[Theming](docs/theming.md)** — how brands and themes work and how to switch them.
 - **[Contributing](CONTRIBUTING.md)** — how to update tokens when Figma changes.
@@ -95,13 +98,14 @@ Token names match the Figma variable names, so designers and developers talk abo
 ```
 tokens/          Source of truth (W3C Design Tokens / DTCG JSON). Edit these.
 components/      components.json — component inventory and specs from Figma.
+icons/svg/       Icon SVGs by set (system, emoji, kyc, trade-report). Edit or add these.
 scripts/         build.mjs (zero-dependency build) and the preview template.
-dist/            Generated outputs (CSS, SCSS, JS/TS, JSON, Tailwind). Do not edit.
-docs/            Guides; tokens.md and components.md are generated.
+dist/            Generated outputs (CSS, SCSS, JS/TS, JSON, Tailwind, icon sprite). Do not edit.
+docs/            Guides; tokens.md, components.md and icons.md are generated.
 preview/         Generated token preview page.
 ```
 
-Rebuild after changing `tokens/` or `components/`:
+Rebuild after changing `tokens/`, `components/` or `icons/svg/`:
 
 ```bash
 npm run build   # Node 18+, no dependencies
@@ -109,8 +113,10 @@ npm run build   # Node 18+, no dependencies
 
 ## Status and known gaps
 
-- **Icons and logos are not exported yet.** The Figma file has 200+ icons (system, emoji, KYC, trade report) on the
-  *Iconography & Assets* page. Until SVGs are added here, export them from Figma.
+- **Brand logos are not exported yet** (Brand Logo DG / HBC components). Export them from Figma for now.
+- Icon notes from Figma: `price-up-vol-down` and `logout-alt` have their artwork outside their component frame in Figma
+  (exported here aligned to the artwork); `system-icons` is a check-in-circle glyph with a placeholder name; `copy` is
+  rotated 90° in Figma; `map-pin` is a 20px component, centred in the 24px box here.
 - **Components are specs, not code.** `docs/components.md` describes each component's variants and behaviour; there is no
   React/Vue component library in this repo yet.
 - `accent.default` is a placeholder in Figma and should not be used.

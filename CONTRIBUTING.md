@@ -17,6 +17,7 @@ Figma is the design source; `tokens/` is the code source. Everything in `dist/`,
 | Text styles | `tokens/styles/typography.json` |
 | Effect styles | `tokens/styles/shadow.json` |
 | Component sets | `components/components.json` |
+| Iconography & Assets page | `icons/svg/<set>/<name>.svg` |
 
 ## Updating tokens after a Figma change
 
@@ -30,6 +31,16 @@ Figma is the design source; `tokens/` is the code source. Everything in `dist/`,
    and name clashes.
 4. Open `preview/index.html` through a local server (for example `npx serve .` and visit `/preview/`) to check it visually.
 5. Commit `tokens/` **and** the regenerated `dist/`, `docs/` and `preview/`. CI fails if they are out of date.
+
+## Adding or updating an icon
+
+1. In Figma, select the icon component and export it as **SVG** (24×24 frame).
+2. Save it as `icons/svg/<set>/<name>.svg` — `<set>` is `system`, `emoji`, `kyc` or `trade-report`; `<name>` is the
+   kebab-case layer name without the `icon/` prefix (`icon/arrow-up` → `arrow-up.svg`).
+3. For a single-colour icon, replace its colour with `currentColor` (`stroke="#111114"` → `stroke="currentColor"`) so it
+   follows the text colour. Keep `viewBox="0 0 24 24"`. Give clip/gradient ids an icon-specific prefix so they can't
+   clash when several icons are inlined on one page.
+4. Run `npm run build`. It checks the name, the viewBox and duplicates, and regenerates the sprite, JS, JSON and docs.
 
 ## Versioning
 
